@@ -29,12 +29,8 @@ And when you will run inference (it may or not be automatically after training) 
 - **Run Detectron from the terminal**:
 
 The basic training would be something like: 
-$ python2 tools/train_net.py \
-    --cfg configs/getting_started/tutorial_1gpu_e2e_faster_rcnn_R-50-FPN.yaml \
-    OUTPUT_DIR /tmp/detectron-output
+$ python2 tools/train_net.py    --cfg configs/getting_started/tutorial_1gpu_e2e_faster_rcnn_R-50-FPN.yaml     OUTPUT_DIR /tmp/detectron-output
 
 With your custom data should be:
-$ python2 tools/train_net.py \
-    --cfg configs/**_clear_image.yaml_**  \
-    OUTPUT_DIR /tmp/detectron-output
+$ python2 tools/train_net.py     --cfg configs/_clear_image.yaml_     OUTPUT_DIR /tmp/detectron-output
 
