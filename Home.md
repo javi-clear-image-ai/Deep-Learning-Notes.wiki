@@ -1,4 +1,7 @@
 # Training a model with Detectron:
+
+* Let's start with some introductory links:
+
 **From: Detectron - FAQ (Frequent Asked Questions)**
 [FAQ)](https://github.com/facebookresearch/Detectron/blob/master/FAQ.md#q-how-do-i-use-detectron-to-train-a-model-on-a-custom-dataset)
 
