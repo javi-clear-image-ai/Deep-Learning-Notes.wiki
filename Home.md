@@ -26,9 +26,9 @@ And when you will run inference (it may or not be automatically after training) 
 `MODEL:
   TYPE: generalized_rcnn
   CONV_BODY: FPN.add_fpn_ResNet50_conv5_body
-  NUM_CLASSES: 81                                ### change number of classes to N + 1
+  NUM_CLASSES: 81                                +++ change number of classes to N + 1
   FASTER_RCNN: True
-NUM_GPUS: 1                                      ### select the number of GPUs used
+NUM_GPUS: 1                                      +++ select the number of GPUs used
 SOLVER:
   WEIGHT_DECAY: 0.0001
   LR_POLICY: steps_with_decay
@@ -64,13 +64,13 @@ FAST_RCNN:
   ROI_XFORM_SAMPLING_RATIO: 2
 TRAIN:
   WEIGHTS: https://s3-us-west-2.amazonaws.com/detectron/ImageNetPretrained/MSRA/R-50.pkl
-  DATASETS: ('coco_2014_train',)              ### 'custom_dataset_train'
+  DATASETS: ('coco_2014_train',)              +++ 'custom_dataset_train'
   SCALES: (500,)
   MAX_SIZE: 833
   BATCH_SIZE_PER_IM: 256
   RPN_PRE_NMS_TOP_N: 2000  # Per FPN level
 TEST:
-  DATASETS: ('coco_2014_minival',)            ### 'custom_dataset_valid'
+  DATASETS: ('coco_2014_minival',)            +++ 'custom_dataset_valid'
   SCALE: 500
   MAX_SIZE: 833
   NMS: 0.5
@@ -82,16 +82,16 @@ OUTPUT_DIR: .`
 
 `# Available datasets
 _DATASETS = {    
-    'coco_2014_train': {                                                ### **'custom_dataset_train'**
+    'coco_2014_train': {                                                +++ **'custom_dataset_train'**
         _IM_DIR:
-            _DATA_DIR + '/coco/coco_train2014',                         ### data/custom/custom_train_images
+            _DATA_DIR + '/coco/coco_train2014',                         +++ data/custom/custom_train_images
         _ANN_FN:
-            _DATA_DIR + '/coco/annotations/instances_train2014.json'    ### data/custom/custom_annotations_train
+            _DATA_DIR + '/coco/annotations/instances_train2014.json'    +++ data/custom/custom_annotations_train
     },
-    'coco_2014_val': {                                                  ### **'custom_dataset_train'**
+    'coco_2014_val': {                                                  +++ **'custom_dataset_train'**
         _IM_DIR:
-            _DATA_DIR + '/coco/coco_val2014',                           ### etc ... just add some lines with your
-        _ANN_FN:                                                        ### images and annotations locations
+            _DATA_DIR + '/coco/coco_val2014',                           +++ etc ... just add some lines with your
+        _ANN_FN:                                                        +++ images and annotations locations
             _DATA_DIR + '/coco/annotations/instances_val2014.json'
     },
     'coco_2014_minival': {
@@ -108,12 +108,14 @@ _DATASETS = {
     },   
 }`
 
-- Run scripts. From the terminal:
-- the basic training would be something like: 
+- **Run Detectron from the terminal**:
+
+The basic training would be something like: 
 $ python2 tools/train_net.py \
     --cfg configs/getting_started/tutorial_1gpu_e2e_faster_rcnn_R-50-FPN.yaml \
     OUTPUT_DIR /tmp/detectron-output
-- With your custom data should be:
+
+With your custom data should be:
 $ python2 tools/train_net.py \
     --cfg configs/**_clear_image.yaml_**  \
     OUTPUT_DIR /tmp/detectron-output
