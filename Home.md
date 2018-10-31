@@ -21,8 +21,99 @@ And when you will run inference (it may or not be automatically after training) 
 - Dataset needs to be separated into Train-Valid-Test for Annotations and images. We will need to create 3 folders with the images and three files with the annotations for each folder.
 
 - Change 2 files:
-     - Create a configuration file: From [here](https://github.com/facebookresearch/Detectron/tree/master/configs/getting_started), just copy one, change its name and modify it with your own necessities, call it for example: _clear_image.yaml_  
-     - [modify the _dataset_catalog.py_](https://github.com/facebookresearch/Detectron/blob/master/detectron/datasets/dataset_catalog.py) _Remember to save a backup dataset_catalog.py before editing_
+     - Create a [configuration file:](https://github.com/facebookresearch/Detectron/tree/master/configs/getting_started). Just copy one, change its name and modify it with your own necessities, call it for example: _clear_image.yaml_  
 
-- Run scripts. From the terminal, we can run something like this
+`MODEL:
+  TYPE: generalized_rcnn
+  CONV_BODY: FPN.add_fpn_ResNet50_conv5_body
+  NUM_CLASSES: 81                                ### change number of classes to N + 1
+  FASTER_RCNN: True
+NUM_GPUS: 1                                      ### select the number of GPUs used
+SOLVER:
+  WEIGHT_DECAY: 0.0001
+  LR_POLICY: steps_with_decay
+  BASE_LR: 0.0025
+  GAMMA: 0.1
+  MAX_ITER: 60000
+  STEPS: [0, 30000, 40000]
+  # Equivalent schedules with...
+  # 1 GPU:
+  #   BASE_LR: 0.0025
+  #   MAX_ITER: 60000
+  #   STEPS: [0, 30000, 40000]
+  # 2 GPUs:
+  #   BASE_LR: 0.005
+  #   MAX_ITER: 30000
+  #   STEPS: [0, 15000, 20000]
+  # 4 GPUs:
+  #   BASE_LR: 0.01
+  #   MAX_ITER: 15000
+  #   STEPS: [0, 7500, 10000]
+  # 8 GPUs:
+  #   BASE_LR: 0.02
+  #   MAX_ITER: 7500
+  #   STEPS: [0, 3750, 5000]
+FPN:
+  FPN_ON: True
+  MULTILEVEL_ROIS: True
+  MULTILEVEL_RPN: True
+FAST_RCNN:
+  ROI_BOX_HEAD: fast_rcnn_heads.add_roi_2mlp_head
+  ROI_XFORM_METHOD: RoIAlign
+  ROI_XFORM_RESOLUTION: 7
+  ROI_XFORM_SAMPLING_RATIO: 2
+TRAIN:
+  WEIGHTS: https://s3-us-west-2.amazonaws.com/detectron/ImageNetPretrained/MSRA/R-50.pkl
+  DATASETS: ('coco_2014_train',)              ### 'custom_dataset_train'
+  SCALES: (500,)
+  MAX_SIZE: 833
+  BATCH_SIZE_PER_IM: 256
+  RPN_PRE_NMS_TOP_N: 2000  # Per FPN level
+TEST:
+  DATASETS: ('coco_2014_minival',)            ### 'custom_dataset_valid'
+  SCALE: 500
+  MAX_SIZE: 833
+  NMS: 0.5
+  RPN_PRE_NMS_TOP_N: 1000  # Per FPN level
+  RPN_POST_NMS_TOP_N: 1000
+OUTPUT_DIR: .`
+
+     - Modify the [_dataset_catalog.py_](https://github.com/facebookresearch/Detectron/blob/master/detectron/datasets/dataset_catalog.py) as well. _Remember to save a backup dataset_catalog.py before editing_
+`...
+# Available datasets
+_DATASETS = {    
+    'coco_2014_train': {                                                ### **'custom_dataset_train'**
+        _IM_DIR:
+            _DATA_DIR + '/coco/coco_train2014',                         ### data/custom/custom_train_images
+        _ANN_FN:
+            _DATA_DIR + '/coco/annotations/instances_train2014.json'    ### data/custom/custom_annotations_train
+    },
+    'coco_2014_val': {                                                  ### **'custom_dataset_train'**
+        _IM_DIR:
+            _DATA_DIR + '/coco/coco_val2014',                           ### etc ... just add some lines with your
+        _ANN_FN:                                                        ### images and annotations locations
+            _DATA_DIR + '/coco/annotations/instances_val2014.json'
+    },
+    'coco_2014_minival': {
+        _IM_DIR:
+            _DATA_DIR + '/coco/coco_val2014',
+        _ANN_FN:
+            _DATA_DIR + '/coco/annotations/instances_minival2014.json'
+    },
+    'coco_2014_valminusminival': {
+        _IM_DIR:
+            _DATA_DIR + '/coco/coco_val2014',
+        _ANN_FN:
+            _DATA_DIR + '/coco/annotations/instances_valminusminival2014.json'
+    },   
+}`
+
+- Run scripts. From the terminal, the basic training would be something like: 
+> $ python2 tools/train_net.py \
+    --cfg configs/getting_started/tutorial_1gpu_e2e_faster_rcnn_R-50-FPN.yaml \
+    OUTPUT_DIR /tmp/detectron-output
+With your custom data should be:
+> $ python2 tools/train_net.py \
+    --cfg configs/**_clear_image.yaml_**  \
+    OUTPUT_DIR /tmp/detectron-output
 
