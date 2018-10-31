@@ -79,8 +79,8 @@ TEST:
 OUTPUT_DIR: .`
 
      - Modify the [_dataset_catalog.py_](https://github.com/facebookresearch/Detectron/blob/master/detectron/datasets/dataset_catalog.py) as well. _Remember to save a backup dataset_catalog.py before editing_
-`...
-# Available datasets
+
+`# Available datasets
 _DATASETS = {    
     'coco_2014_train': {                                                ### **'custom_dataset_train'**
         _IM_DIR:
@@ -108,12 +108,13 @@ _DATASETS = {
     },   
 }`
 
-- Run scripts. From the terminal, the basic training would be something like: 
-> $ python2 tools/train_net.py \
+- Run scripts. From the terminal:
+- the basic training would be something like: 
+$ python2 tools/train_net.py \
     --cfg configs/getting_started/tutorial_1gpu_e2e_faster_rcnn_R-50-FPN.yaml \
     OUTPUT_DIR /tmp/detectron-output
-With your custom data should be:
-> $ python2 tools/train_net.py \
+- With your custom data should be:
+$ python2 tools/train_net.py \
     --cfg configs/**_clear_image.yaml_**  \
     OUTPUT_DIR /tmp/detectron-output
 
