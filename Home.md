@@ -1,7 +1,9 @@
 # Training a model with Detectron:
+**From: Detectron - FAQ (Frequent Asked Questions)**
+[FAQ)](https://github.com/facebookresearch/Detectron/blob/master/FAQ.md#q-how-do-i-use-detectron-to-train-a-model-on-a-custom-dataset)
 
-[From: Detectron - FAQ (Frequent Asked Questions)](https://github.com/facebookresearch/Detectron/blob/master/FAQ.md#q-how-do-i-use-detectron-to-train-a-model-on-a-custom-dataset)
-**Q: How do I use Detectron to train a model on a custom dataset?**
+Q: How do I use Detectron to train a model on a custom dataset?
+
 A: If possible, we strongly recommend that you first convert the custom dataset annotation format to the COCO API json format. Then, add your dataset to the dataset catalog so that Detectron can use it for training and inference. If your dataset cannot be converted to the COCO API json format, then it's likely that more significant code modifications will be required. If the dataset you're adding is popular, please consider making the converted annotations publicly available; If code modifications are required, please consider submitting a pull request.
 
 **And Citing @Vladimir Ilin comment on the next issue:**
