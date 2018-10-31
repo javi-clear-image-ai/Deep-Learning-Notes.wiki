@@ -1,4 +1,4 @@
-# Training a model with Detectron:
+# Training a model with [Detectron](https://github.com/facebookresearch/Detectron):
 
 _Let's start with some introductory links:_
 
@@ -16,5 +16,13 @@ A: If possible, we strongly recommend that you first convert the custom dataset 
 You can specify a value of TRAIN.SNAPSHOT_ITERS. It's a model checkpoint period and as said in core/config.py it depends on number of GPUs. I used only 1 GPU and also decreased the value to save a model more frequently.
 And when you will run inference (it may or not be automatically after training) it will take names of classes from dummy_datasets.py so I changed it to get my class names on images." 
 
-### So, basically, these are the basic steps to train our Custom Dataset using [Detectron](https://github.com/facebookresearch/Detectron)
+### So, basically, these are 4 basic steps required in order to train a Custom Dataset using Detectron:
+- Dataset Conversions if needed: We need to convert the data set to COCO format. In our case, we had Pascal_Voc format, so we converted it to coco (check [here](https://github.com/soumenpramanik/Convert-Pascal-VOC-to-COCO)  and [here ](https://github.com/CivilNet/Gemfield/blob/master/src/python/pascal_voc_xml2json/pascal_voc_xml2json.py) ... We still need to check if they do bboxes only or also the masks).
+- Dataset needs to be separated into Train-Valid-Test for Annotations and images. We will need to create 3 folders with the images and three files with the annotations for each folder.
+
+- Change 2 files:
+     - Create a configuration file: From [here](https://github.com/facebookresearch/Detectron/tree/master/configs/getting_started), just copy one, change its name and modify it with your own necessities, call it for example: _clear_image.yaml_  
+     - [modify the _dataset_catalog.py_](https://github.com/facebookresearch/Detectron/blob/master/detectron/datasets/dataset_catalog.py) _Remember to save a backup dataset_catalog.py before editing_
+
+- Run scripts. From the terminal, we can run something like this
 
