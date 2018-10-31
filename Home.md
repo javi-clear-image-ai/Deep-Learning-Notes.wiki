@@ -35,24 +35,7 @@ SOLVER:
   BASE_LR: 0.0025
   GAMMA: 0.1
   MAX_ITER: 60000
-  STEPS: [0, 30000, 40000]
-  # Equivalent schedules with...
-  # 1 GPU:
-  #   BASE_LR: 0.0025
-  #   MAX_ITER: 60000
-  #   STEPS: [0, 30000, 40000]
-  # 2 GPUs:
-  #   BASE_LR: 0.005
-  #   MAX_ITER: 30000
-  #   STEPS: [0, 15000, 20000]
-  # 4 GPUs:
-  #   BASE_LR: 0.01
-  #   MAX_ITER: 15000
-  #   STEPS: [0, 7500, 10000]
-  # 8 GPUs:
-  #   BASE_LR: 0.02
-  #   MAX_ITER: 7500
-  #   STEPS: [0, 3750, 5000]
+  STEPS: [0, 30000, 40000]  
 FPN:
   FPN_ON: True
   MULTILEVEL_ROIS: True
@@ -80,7 +63,7 @@ OUTPUT_DIR: .`
 
      - Modify the [_dataset_catalog.py_](https://github.com/facebookresearch/Detectron/blob/master/detectron/datasets/dataset_catalog.py) as well. _Remember to save a backup dataset_catalog.py before editing_
 
-`# Available datasets
+`+++ Available datasets
 _DATASETS = {    
     'coco_2014_train': {                                                +++ **'custom_dataset_train'**
         _IM_DIR:
