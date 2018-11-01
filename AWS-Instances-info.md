@@ -7,4 +7,4 @@ Once we activate the instance and connect to it, Amazon AWS will provide for a c
 ### 1.- Start instance:
 ![](https://qph.fs.quoracdn.net/main-qimg-88cd73d657ffd597cd660b7b920a7010)
 ### 2.- Connect:
-![amazon temporary codes](https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png){:height="36px" width="36px"}.
+![amazon temporary codes](<img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" width="48">).
