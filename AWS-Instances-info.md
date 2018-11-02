@@ -9,8 +9,8 @@ Once we activate the instance and connect to it, Amazon AWS will provide for a c
 ![](https://qph.fs.quoracdn.net/main-qimg-88cd73d657ffd597cd660b7b920a7010)
 ### 2.- Connect:
 Using the Amazon temporary codes:
-<a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="450" width="500" ></a> 
-
+<a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="450" width="800" ></a> 
+<br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
 On your ubuntu terminal:
 
 - First transform the Public key to a private key. This can be done by typing:
@@ -24,7 +24,7 @@ You are in!!!    Now you can navigate on the remote terminal, run scripts, open 
 
 Nevertheless, you may want something more intuitive than the terminal. Two are the main options we  use at Clear Image AI so far:
 
-.
+
 
 **1. Set up a GUI connecting to the server** (a bit slower, but you will have access to pycharm, nautilus files view, mozzila explorer, etc.): check [website1](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04) & [website2](https://www.smarthomebeginner.com/setup-vnc-server-on-ubuntu-linux/)
 
@@ -33,7 +33,7 @@ Nevertheless, you may want something more intuitive than the terminal. Two are t
 - Connect to the remote server (seen before) and activate vncserver in the remote terminal:
 	ubuntuEC2@xxx: ~$ vncserver
 <a href="url"><img src="https://user-images.githubusercontent.com/44587516/47906086-c9f51200-de88-11e8-8ff5-09037ccea6b3.jpg" align="left" height="300" width="800" ></a>
-<br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+<br />
 
 
 
