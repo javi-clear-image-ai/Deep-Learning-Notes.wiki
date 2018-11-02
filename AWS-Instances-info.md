@@ -9,4 +9,4 @@ Once we activate the instance and connect to it, Amazon AWS will provide for a c
 ### 2.- Connect:
 ![amazon temporary codes](<img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" width="48">).
 
-<a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="150" width="150" ></a>
+<a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="500" width="500" ></a>
