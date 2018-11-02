@@ -9,9 +9,9 @@ Once we activate the instance and connect to it, Amazon AWS will provide for a c
 ![](https://qph.fs.quoracdn.net/main-qimg-88cd73d657ffd597cd660b7b920a7010)
 ### 2.- Connect:
 Using the Amazon temporary codes:
-<a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="450" width="800" ></a> 
-<b>
-<b>
+<a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="450" width="800" ></a>
+ 
+Above there are some &nbsp; without backticks
 
 
 <p>On your ubuntu terminal:</p>
