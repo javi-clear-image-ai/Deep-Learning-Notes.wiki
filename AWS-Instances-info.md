@@ -22,6 +22,10 @@ ubuntu@xxx ~$ -L 5902:localhost:5902 -i DetectronKey.pem ubuntu@ec2-xx-xxx-xxx-x
 
 <p> You are in!!!    Now you can navigate on the remote terminal, run scripts, open an interactive ipython, etc. Have a look to the [Deep Learning AMI](https://docs.aws.amazon.com/dlami/latest/devguide/dlami-dg.pdf)</p>
 
+
+***
+
+
 Nevertheless, you may want something more intuitive than the terminal. Two are the main options we  use at Clear Image AI so far:
 
 **1. Set up a GUI connecting to the server** (a bit slower, but you will have access to pycharm, nautilus files view, mozzila explorer, etc.): check [website1](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04) & [website2](https://www.smarthomebeginner.com/setup-vnc-server-on-ubuntu-linux/)
@@ -66,7 +70,6 @@ Finally Open your browser, type &nbsp; _localhost:8000_ &nbsp;  and use the **to
 You should be viewing the server machine EC2 in your Jupyter notebook  :)
 
 
-***
 
 AND REMEMBER TO STOP THE INSTANCE RUNNING WHEN YOU FINISH!
 
