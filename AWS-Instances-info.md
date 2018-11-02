@@ -33,7 +33,34 @@ Nevertheless, you may want something more intuitive than the terminal. Two are t
 - Connect to the remote server (seen before) and activate vncserver in the remote terminal:
 	ubuntuEC2@xxx: ~$ vncserver
 <a href="url"><img src="https://user-images.githubusercontent.com/44587516/47906086-c9f51200-de88-11e8-8ff5-09037ccea6b3.jpg" align="center" height="300" width="800" ></a>
-<br />
+
+ec2-xx-xxx-xxx-xxx.us-east-2.compute.amazonaws.com:_**5901**_
+
+(Note that we need to add the port in which we wnt it to be oppened). It will ask for a password (ask for it to te CTO or EC2 Admin). If everything is alright vncviewer will transform itself in a GUI window desktop of the remote computer EC2  :)
+
+**2.** Set up a **Jupyter notebook** that connects to the remote server (as fast as the terminal, but not exactly a GUI)
+
+2.1. check if you have anaconda, if not [install it](https://hackernoon.com/aws-ec2-part-3-installing-anaconda-on-ec2-linux-ubuntu-dbef0835818a) and activate it properly:
 
 
-**2.- Jupyter notebook** … as fast as the terminal, but not exactly a GUI
+2.2. Configure the Jupyter server and its config.py file: see [webpage1](https://docs.aws.amazon.com/dlami/latest/devguide/setup-jupyter-config.html) & [webpage2](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html)
+
+
+2.3. [Run JUPYTER](https://towardsdatascience.com/setting-up-and-using-jupyter-notebooks-on-aws-61a9648db6c5):
+
+
+This is a Two steps process: Instead of just "logging in"  in the remote machine with ports 5902:localhost:5902, we will do:
+
+a) Run the notebook in your terminal:    user@xxx ~$ jupyter notebook --no-browser –port=8888
+
+b) Log in the remote server with the next ports configuration:
+ubuntuEC2@xxx: ~$ ssh -i DetectronKey.pem -L 8000:localhost:8888 ubuntu@ec2–34–227–222–100.compute-1.amazonaws.com
+
+Then we'll do: 
+- ubuntuEC2@xxx: jupyter-notebook   
+or      
+- ubuntuEC2@xxx: jupyter-lab
+
+... it will show the **token** on the remote terminal, in case Jupyter asks for it later. 
+
+Finally Open your browser and type: localhost:8000 and use the **token** if requested
