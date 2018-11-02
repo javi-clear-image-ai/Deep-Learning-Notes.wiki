@@ -12,8 +12,6 @@ Using the Amazon temporary codes:
 <a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" img align="center" height="450" width="800" ></a>
  
 
-
-
 <p>On your ubuntu terminal:</p>
 
 - First transform the Public key to a private key. This can be done by typing:
@@ -61,6 +59,6 @@ Then we'll do:
 or      
 - ubuntuEC2@xxx: jupyter-lab
 
-... it will show the **token** on the remote terminal, in case Jupyter asks for it later. 
+It will show the **token** on the remote terminal, in case Jupyter asks for it later. 
 
 Finally Open your browser and type: localhost:8000 and use the **token** if requested
