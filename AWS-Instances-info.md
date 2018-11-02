@@ -13,7 +13,10 @@ Using the Amazon temporary codes:
 <br />
 
 
-&nbsp
+
+
+
+
 On your ubuntu terminal:
 
 - First transform the Public key to a private key. This can be done by typing:
