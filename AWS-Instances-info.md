@@ -10,16 +10,16 @@ Once we activate the instance and connect to it, Amazon AWS will provide for a c
 ### 2.- Connect:
 Using the Amazon temporary codes:
 <a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="450" width="800" ></a> 
-<br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
-On your ubuntu terminal:
+<br />
+<p> On your ubuntu terminal:
 
 - First transform the Public key to a private key. This can be done by typing:
 ubuntu@xxx ~$  chmod 400 /path/my-key-pair.pem	
 
 - Then Connect doing:
-ubuntu@xxx ~$ -L 5902:localhost:5902 -i DetectronKey.pem ubuntu@ec2-xx-xxx-xxx-xxx.us-east-2.compute.amazonaws.com
+ubuntu@xxx ~$ -L 5902:localhost:5902 -i DetectronKey.pem ubuntu@ec2-xx-xxx-xxx-xxx.us-east-2.compute.amazonaws.com...</p>
 
-You are in!!!    Now you can navigate on the remote terminal, run scripts, open an interactive ipython, etc. Have a look to the [Deep Learning AMI](https://docs.aws.amazon.com/dlami/latest/devguide/dlami-dg.pdf)
+<p> You are in!!!    Now you can navigate on the remote terminal, run scripts, open an interactive ipython, etc. Have a look to the [Deep Learning AMI](https://docs.aws.amazon.com/dlami/latest/devguide/dlami-dg.pdf)</p>
 
 
 Nevertheless, you may want something more intuitive than the terminal. Two are the main options we  use at Clear Image AI so far:
