@@ -5,7 +5,32 @@
 Once we activate the instance and connect to it, Amazon AWS will provide for a code like this: **ec2-xx-xxx-xxx-xxx.us-east-2.compute.amazonaws.com**. The connecting process is:
 
 ### 1.- Start instance:
+**__AWS provides the info we have to introduce in our terminal:__**
 ![](https://qph.fs.quoracdn.net/main-qimg-88cd73d657ffd597cd660b7b920a7010)
 ### 2.- Connect:
 Using the Amazon temporary codes:
 <a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="450" width="450" ></a>
+on your ubuntu terminal, you will connect to the remote server
+
+- First it will ask to transform the Public key to a private key. This can be done by typing:
+ubuntu@xxx ~$  chmod 400 /path/my-key-pair.pem	
+
+- Then Connect doing:
+ubuntu@xxx ~$ -L 5902:localhost:5902 -i DetectronKey.pem ubuntu@ec2-xx-xxx-xxx-xxx.us-east-2.compute.amazonaws.com
+
+You are in!!!    Now you can navigate on the remote terminal, run scripts, open an interactive ipython, etc. Have a look to the [Deep Learning AMI](https://docs.aws.amazon.com/dlami/latest/devguide/dlami-dg.pdf)
+
+
+Nevertheless, you may want something more intuitive than the terminal. Two are the main options we  use at Clear Image AI so far:
+
+1.- GUI to the remote terminal (a bit slower, but you will have access to pycharm, nautilus files view, mozzila explorer, etc.
+2.- Jupyter notebook… as fast as the terminal, but not exactly a GUI.
+
+** 1.- Set up a GUI on AWS EC2: [sdf](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04 https://www.smarthomebeginner.com/setup-vnc-server-on-ubuntu-linux/)
+https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04
+https://www.smarthomebeginner.com/setup-vnc-server-on-ubuntu-linux/
+
+- Download and install vncserver (or vncviewer)
+- Open vncviewer in your terminal: user@xxx: ~$ vncviewer
+- Connect to the remote server (seen before) and activate vncserver in the remote terminal:
+	ubuntuEC2@xxx: ~$ vncserver
