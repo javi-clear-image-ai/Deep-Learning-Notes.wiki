@@ -13,8 +13,7 @@ Using the Amazon temporary codes:
 <br />
 <br />
 \vspace{250px}
-Haha! Sucker :D
-\end{document}
+
 <p>On your ubuntu terminal:</p>
 
 - First transform the Public key to a private key. This can be done by typing:
