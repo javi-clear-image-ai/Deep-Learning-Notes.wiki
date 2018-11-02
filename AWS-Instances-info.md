@@ -33,7 +33,7 @@ Nevertheless, you may want something more intuitive than the terminal. Two are t
 - Connect to the remote server (seen before) and activate vncserver in the remote terminal:
 	ubuntuEC2@xxx: ~$ vncserver
 <a href="url"><img src="https://user-images.githubusercontent.com/44587516/47906086-c9f51200-de88-11e8-8ff5-09037ccea6b3.jpg" align="left" height="300" width="800" ></a>
-<br />
+<br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
 
 
 
