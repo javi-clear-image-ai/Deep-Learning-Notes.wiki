@@ -61,4 +61,4 @@ or
 
 It will show the **token** on the remote terminal, in case Jupyter asks for it later. 
 
-Finally Open your browser and type: localhost:8000 and use the **token** if requested
+Finally Open your browser, type > localhost:8000>  and use the **token** if requested
