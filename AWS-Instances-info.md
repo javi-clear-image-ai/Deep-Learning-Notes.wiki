@@ -11,7 +11,10 @@ Once we activate the instance and connect to it, Amazon AWS will provide for a c
 Using the Amazon temporary codes:
 <a href="url"><img src="https://www.nginx.com/wp-content/uploads/2016/10/aws-ec2-connect-instance-popup.png" align="left" height="450" width="800" ></a> 
 <br />
-\_ On your ubuntu terminal:
+
+\_ 
+
+On your ubuntu terminal:
 
 - First transform the Public key to a private key. This can be done by typing:
 ubuntu@xxx ~$  chmod 400 /path/my-key-pair.pem	
