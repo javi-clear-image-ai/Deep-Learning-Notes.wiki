@@ -25,6 +25,10 @@ ubuntu@xxx ~$ -L 5902:localhost:5902 -i DetectronKey.pem ubuntu@ec2-xx-xxx-xxx-x
 
 ***
 
+-----------------------------------------------------------------------------------------
+
+***
+
 
 Nevertheless, you may want something more intuitive than the terminal. Two are the main options we  use at Clear Image AI so far:
 
