@@ -23,10 +23,10 @@ You are in!!!    Now you can navigate on the remote terminal, run scripts, open 
 
 Nevertheless, you may want something more intuitive than the terminal. Two are the main options we  use at Clear Image AI so far:
 
-1.- GUI to the remote terminal (a bit slower, but you will have access to pycharm, nautilus files view, mozzila explorer, etc.
-2.- Jupyter notebook… as fast as the terminal, but not exactly a GUI.
+**1.- GUI to the remote terminal** (a bit slower, but you will have access to pycharm, nautilus files view, mozzila explorer, etc.
+**2.- Jupyter notebook** … as fast as the terminal, but not exactly a GUI.
 
-** 1.- Set up a GUI on AWS EC2: check [website1](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04) & [website2](https://www.smarthomebeginner.com/setup-vnc-server-on-ubuntu-linux/)
+1. Set up a GUI on AWS EC2: check [website1](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04) & [website2](https://www.smarthomebeginner.com/setup-vnc-server-on-ubuntu-linux/)
 
 - Download and install vncserver (or vncviewer)
 - Open vncviewer in your terminal: user@xxx: ~$ vncviewer
